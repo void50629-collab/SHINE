@@ -1,6 +1,6 @@
 // What is in the client: themes, skies, filters and all 47 modules, with the names and settings they have in the game.
 
-/** name, description, two accents, surface. The last part is how the island looks in that light. */
+/** name, description, two accents, surface. */
 export const THEMES = [
   ['Shine', 'Glowing orange and gold', '#ff9526', '#ffc24d', '#0a0705', '#3b2257', '#ff8f45', [.3, 0, 0, .34], 'Fireflies'],
   ['Ice', 'Cold blue on near black', '#3fd0ff', '#4f8dff', '#05070b', '#081a3d', '#4f9fd4', [.9, 1, 0, .16], 'Snow'],

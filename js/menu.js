@@ -1,6 +1,6 @@
 // The SHINE menu, rebuilt for the browser: same pages, tiles, tuning panel, dock and animated backgrounds as in the game.
-import { CATEGORIES, MODS, THEMES } from './client.js?v=5';
-import { sfx } from './sound.js?v=5';
+import { CATEGORIES, MODS, THEMES } from './client.js?v=7';
+import { sfx } from './sound.js?v=7';
 
 const ICONS = {
   Visuals: '<path d="M1.5 8 4.5 4.8 8 3.6l3.5 1.2L14.5 8l-3 3.2L8 12.4l-3.5-1.2Z"/><circle class="f" cx="8" cy="8" r="2"/>',
@@ -34,8 +34,6 @@ export class Menu {
     root.querySelectorAll('[data-page]').forEach(b => b.onclick = () => { this.query = this.field.value = ''; this.page = b.dataset.page; this.selected = null; this.filter = 'All'; sfx('tick'); this.render(); });
     root.addEventListener('contextmenu', e => { const t = e.target.closest('.tile'); if (t) { e.preventDefault(); this.tune(t.dataset.mod); } });
     this.body.addEventListener('pointermove', e => { const t = e.target.closest('.tile'); if (t) { const r = t.getBoundingClientRect(), k = r.width / t.offsetWidth; t.style.setProperty('--mx', (e.clientX - r.left) / k + 'px'); t.style.setProperty('--my', (e.clientY - r.top) / k + 'px'); } });
-    const fit = () => this.box.style.setProperty('--fit', Math.min(1.25, (innerWidth - 48) / 1120, (innerHeight - 36) / 724));
-    addEventListener('resize', fit); fit();
     this.render();
   }
   show(open) { if (this.open === open) return; this.open = open; this.root.classList.toggle('open', open); this.root.inert = !open; if (open) this.render(); }
@@ -90,11 +88,11 @@ export class Menu {
     this.body.innerHTML = `<div class="gleft"><div class="ghead"><h3>Style</h3></div><div class="tiles plain"><h4>Light</h4><div class="orbs">${THEMES.map((t, i) => `<button type="button" data-theme="${i}" aria-pressed="${hue === null && theme === i}" style="--oa:${t.a};--ob:${t.b};--i:${i}"><i></i><span>${t.name}</span></button>`).join('')}</div>
       <label class="own"><span>Your own color</span><input type="range" min="0" max="1" step=".002" value="${hue ?? .5}" aria-label="Your own color"></label>
       <h4>Sky</h4><div class="scenes">${SCENES.map((s, i) => `<button type="button" data-scene="${s}" aria-pressed="${this.scene === s}" style="--i:${i}"><canvas></canvas><span>${s}</span></button>`).join('')}</div></div></div>
-      <div class="gside"><p class="big">${hue === null ? THEMES[theme].name : 'Your color'}</p><p class="tip">${hue === null ? THEMES[theme].text : 'Mixed by you.'}</p><div class="bigorb"></div><p class="tip">12 themes, or any color from the slider. The menu, the HUD, the wings and every effect follow it.</p></div>`;
+      <div class="gside"><p class="big">${hue === null ? THEMES[theme].name : 'Your color'}</p><p class="tip">${hue === null ? THEMES[theme].text : 'Mixed by you.'}</p><div class="bigorb"></div><p class="tip">12 themes, or any color from the slider. This whole page follows it, just like the game does.</p></div>`;
     this.body.querySelectorAll('[data-theme]').forEach(b => b.onclick = () => { this.on.theme(+b.dataset.theme); this.render(false); });
     this.body.querySelector('.own input').oninput = e => this.on.hue(+e.target.value);
     this.body.querySelector('.own input').onchange = () => this.render(false);
-    this.body.querySelectorAll('[data-scene]').forEach(b => b.onclick = () => { this.scene = b.dataset.scene; sfx('tick'); this.body.querySelectorAll('[data-scene]').forEach(o => o.setAttribute('aria-pressed', o === b)); });
+    this.body.querySelectorAll('[data-scene]').forEach(b => b.onclick = () => { this.scene = b.dataset.scene; this.on.scene?.(this.scene); sfx('tick'); this.body.querySelectorAll('[data-scene]').forEach(o => o.setAttribute('aria-pressed', o === b)); });
     this.small = [...this.body.querySelectorAll('[data-scene] canvas')].map((c, i) => { c.width = 168; c.height = 84; return [c.getContext('2d'), SCENES[i]]; });
   }
   frame(time, a, b) {

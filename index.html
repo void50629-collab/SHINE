@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SHINE, a visual client for Minecraft 1.21.11</title>
-<meta name="description" content="Play with the SHINE client right on this page: 12 themes, wings, skies, color filters and the real menu. For Minecraft 1.21.11 on Fabric. Coming soon for $5.">
+<meta name="description" content="SHINE is a visual client for Minecraft 1.21.11 on Fabric: 12 themes, wings, HUD and 47 modules. Try the menu on this page. Coming soon for $5.">
 <meta name="theme-color" content="#0a0705">
 <meta property="og:title" content="SHINE, a visual client for Minecraft">
-<meta property="og:description" content="Play with the menu, the themes and the wings right on the page. Coming soon for $5.">
+<meta property="og:description" content="12 themes, wings, HUD and 47 modules. Try the menu right on the page. Coming soon for $5.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://void50629-collab.github.io/SHINE/">
 <meta property="og:image" content="https://void50629-collab.github.io/SHINE/img/share.jpg">
@@ -16,83 +16,85 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/michroma.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body class="loading">
+<noscript><style>.loading .top, .loading .foot { opacity: 1; translate: none; } h1 span { animation: none; }</style></noscript>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <path id="star" d="M0-46C4-14 14-4 46 0 14 4 4 14 0 46-4 14-14 4-46 0-14-4-4-14 0-46Z"/>
     <path id="discord" fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/>
   </defs>
 </svg>
-<canvas id="world" aria-hidden="true"></canvas>
-<div id="crosshair" aria-hidden="true" hidden></div>
-<div id="intro" aria-hidden="true"><svg viewBox="-50 -50 100 100"><use href="#star"/></svg></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="wings" aria-hidden="true"></canvas>
+<canvas id="air" aria-hidden="true"></canvas>
 
 <header class="top">
   <a class="skip" href="#price">Skip to the price</a>
-  <button type="button" class="pill" id="sound" aria-pressed="false">Sound off</button>
-  <button type="button" class="pill" id="open"><span>Menu</span><kbd>Right Ctrl</kbd></button>
+  <a class="brand" href="#top" aria-label="SHINE, back to the top"><svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#star"/></svg><b>SHINE</b></a>
+  <nav aria-label="Page"><a href="#menu">Menu</a><a href="#themes">Themes</a><a href="#wear">Wings</a><a href="#hud">HUD</a><a href="#price">Price</a></nav>
+  <button type="button" class="quiet" id="sound" aria-pressed="false">Sound off</button>
   <a class="pill solid" href="https://dsc.gg/shinehq" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#discord"/></svg>Discord</a>
 </header>
 
-<div id="hud" aria-hidden="true"></div>
-<div id="rail" role="radiogroup" aria-label="Theme"></div>
-
 <main>
-  <section id="top" data-scene="hero">
+  <section id="top">
     <div class="stage">
-      <h1><span>SHINE</span></h1>
-      <p class="line">A visual client for Minecraft 1.21.11.<br><b>$5, coming soon.</b></p>
-      <p class="hint keys"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk</span><span><kbd>Space</kbd> jump</span><span><kbd>Click</kbd> hit</span><span>Scroll to look around</span></p>
-      <p class="hint touch">Drag to look, tap to hit, scroll for more.</p>
+      <h1 aria-label="SHINE" class="cast"><span>S</span><span>H</span><i class="gap"><svg viewBox="-50 -50 100 100"><use href="#star"/></svg></i><span>N</span><span>E</span></h1>
+      <div class="foot">
+        <p class="say">A visual client for Minecraft 1.21.11.<br><b>$5, coming soon.</b></p>
+        <a class="pill solid big" href="https://dsc.gg/shinehq" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#discord"/></svg>dsc.gg/shinehq</a>
+      </div>
     </div>
   </section>
 
-  <section id="themes" data-scene="themes">
+  <section id="menu" aria-labelledby="menuTitle">
     <div class="stage">
-      <h2 class="sr">12 themes</h2>
-      <p class="name" id="themeName" aria-hidden="true"></p>
-      <p class="line" id="themeText"></p>
+      <div id="gui" role="group" aria-label="The SHINE menu"></div>
+      <div id="ghost" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 2 20 12.5 12.6 14 9 21Z"/></svg></div>
+      <h2 id="menuTitle" class="under">The menu from the client. <b>Click it, it runs this page.</b></h2>
     </div>
   </section>
 
-  <section id="wear" data-scene="wear">
+  <section id="themes" aria-labelledby="themesTitle">
     <div class="stage">
-      <h2 class="sr">Cosmetics</h2>
-      <p class="name small" id="wearName" aria-hidden="true"></p>
-      <p class="line" id="wearText"></p>
+      <h2 id="themesTitle" class="sr">12 themes</h2>
+      <div id="arc" role="radiogroup" aria-label="Theme"></div>
+      <div class="theme" aria-live="polite"><p class="giant cast" id="themeName"></p><p class="say" id="themeText"></p></div>
     </div>
   </section>
 
-  <section id="hit" data-scene="hit">
+  <section id="wear" aria-labelledby="wearTitle">
     <div class="stage">
-      <h2 class="name small">Hit it</h2>
-      <p class="line">Click the dummy and the light flies off. Press space and every jump leaves a ring.</p>
-      <div class="picks" id="hitPicks"></div>
-      <div class="act"><button type="button" class="pill solid" id="doHit">Hit</button><button type="button" class="pill" id="doJump">Jump</button></div>
+      <h2 id="wearTitle" class="sr">Wings and more</h2>
+      <div class="low"><p class="giant" id="wearName"></p><p class="say" id="wearText"></p></div>
     </div>
   </section>
 
-  <section id="sky" data-scene="sky">
+  <section id="hud" aria-labelledby="hudTitle">
     <div class="stage">
-      <h2 class="name small">Repaint it</h2>
-      <p class="line">New skies, and filters that recolor everything under them.</p>
-      <div class="picks" id="skyPicks"></div>
-      <div class="picks" id="filterPicks"></div>
+      <div class="keys" id="keys">
+        <button type="button" class="k" data-k="KeyW">W</button><button type="button" class="k" data-k="KeyA">A</button><button type="button" class="k" data-k="KeyS">S</button><button type="button" class="k" data-k="KeyD">D</button>
+        <button type="button" class="k" data-k="0">LMB</button><button type="button" class="k" data-k="2">RMB</button><button type="button" class="k" data-k="Space"><u></u><span class="sr">Space</span></button>
+      </div>
+      <div class="low">
+        <h2 class="giant" id="hudTitle">Press a key</h2>
+        <p class="say"><span class="mouse">WASD, space or your mouse. The HUD shows it, and every click throws light.</span><span class="touch">Tap the keys. The HUD shows it, and every tap throws light.</span></p>
+        <div class="picks" id="hits" role="radiogroup" aria-label="Hit effect"></div>
+        <dl class="nums"><div><dd id="cps">0</dd><dt>CPS</dt></div><div><dd id="fps">60</dd><dt>FPS</dt></div><div><dd id="clock">00:00</dd><dt>Clock</dt></div></dl>
+      </div>
     </div>
   </section>
 
-  <section id="menu" data-scene="menu">
-    <div class="stage"><h2 class="sr">The menu</h2></div>
-  </section>
+  <section id="all" aria-labelledby="allTitle"><h2 id="allTitle">47 modules. <span>Touch one.</span></h2><div id="rows"></div></section>
 
-  <section id="price" data-scene="end">
+  <section id="price" aria-labelledby="priceTitle">
     <div class="stage">
       <p class="tag" id="tag"><sup>$</sup>5</p>
-      <div class="close">
-        <h2 class="name small">Coming<br>soon</h2>
-        <p class="line">Not on sale yet. The Discord gets the news first.</p>
+      <div class="end">
+        <h2 class="giant" id="priceTitle">Coming soon</h2>
+        <p class="say">Not on sale yet. The Discord gets the news first.</p>
         <a class="pill solid big" href="https://dsc.gg/shinehq" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#discord"/></svg>dsc.gg/shinehq</a>
         <p class="fine">For Minecraft Java 1.21.11 with Fabric Loader, Fabric API and Java 21. Cosmetics show on your screen only. Servers set their own rules, so check which mods yours allows.</p>
         <p class="fine">NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
@@ -101,7 +103,9 @@
   </section>
 </main>
 
-<div id="gui" role="dialog" aria-label="The SHINE menu" inert></div>
-<script type="module" src="js/main.js?v=5"></script>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="crosshair" aria-hidden="true" hidden></div>
+<div id="toasts" role="status"></div>
+<script type="module" src="js/main.js?v=7"></script>
 </body>
 </html>
