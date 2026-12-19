@@ -1,6 +1,6 @@
 // The SHINE menu, rebuilt for the browser: same pages, tiles, tuning panel, dock and animated backgrounds as in the game.
-import { CATEGORIES, MODS, THEMES } from './client.js?v=7';
-import { sfx } from './sound.js?v=7';
+import { CATEGORIES, MODS, THEMES } from './client.js?v=8';
+import { sfx } from './sound.js?v=8';
 
 const ICONS = {
   Visuals: '<path d="M1.5 8 4.5 4.8 8 3.6l3.5 1.2L14.5 8l-3 3.2L8 12.4l-3.5-1.2Z"/><circle class="f" cx="8" cy="8" r="2"/>',

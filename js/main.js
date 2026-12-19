@@ -1,10 +1,10 @@
 // One star travels down the page. Every section tells it where to be, and what it shines through.
-import { Sky } from './light.js?v=7';
-import { Fx } from './fx.js?v=7';
-import { Wings } from './wings.js?v=7';
-import { THEMES, FILTERS, MODS } from './client.js?v=7';
-import { Menu } from './menu.js?v=7';
-import { toggleSound, sfx } from './sound.js?v=7';
+import { Sky } from './light.js?v=8';
+import { Fx } from './fx.js?v=8';
+import { Wings } from './wings.js?v=8';
+import { THEMES, FILTERS, MODS } from './client.js?v=8';
+import { Menu } from './menu.js?v=8';
+import { toggleSound, sfx } from './sound.js?v=8';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], root = document.documentElement;
 const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, mix = (a, b, t) => a + (b - a) * t, smooth = (a, b, v) => { v = clamp((v - a) / (b - a)); return v * v * (3 - 2 * v); };
@@ -120,7 +120,7 @@ function frame(ms) {
   if (frame.at !== section) { frame.at = section; $$('nav a').forEach(a => a.classList.toggle('now', a.hash === '#' + section)); }
 
   // hero: the letters part and let you through
-  if (sy < box.menu.top) { const p = smooth(.08, .85, at.top); $$('h1 span').forEach((s, i) => s.style.transform = `translateX(${[-1, -.62, .62, 1][i] * p * 62}vw) scale(${1 + p * .5})`); $('.foot').style.opacity = born < 1 ? '' : 1 - smooth(.04, .3, at.top); }
+  if (sy < box.menu.top) { const p = smooth(.08, .85, at.top); $$('h1 span').forEach((s, i) => s.style.transform = `translateX(${[-1, -.62, .62, 1][i] * p * 62}vw) scale(${1 + p * .5})`); const foot = $('.foot').style, seen = 1 - smooth(.04, .3, at.top); foot.opacity = born < 1 ? '' : seen; foot.transition = born < 1 ? '' : 'none'; foot.visibility = seen ? '' : 'hidden'; }
   // the menu rises out of the dark
   const near = sy > box.menu.top - H && sy < box.menu.top + box.menu.height; menu.show(near);
   if (near) { const e = out((sy - box.menu.top + H * .75) / (H * 1.15)); gui.style.transform = e > .998 ? 'none' : `translateY(${(1 - e) * 46}vh) rotateX(${(1 - e) * 52}deg) scale(${mix(.72, 1, e)})`; gui.style.opacity = clamp(e * 1.6); menu.frame(time, linear(colors.a), linear(colors.b)); if (section === 'menu' && at.menu > .32 && ms - demoAt > 2500) demo(); }
