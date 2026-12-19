@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-sky="dusk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHINE, a visual client for Minecraft 1.21.11</title>
+<meta name="description" content="SHINE repaints your Minecraft: skies, filters, wings, a HUD you can arrange and an animated menu. 47 modules for Fabric 1.21.11. Coming soon for $5.">
+<meta name="theme-color" content="#0b0c11">
+<meta property="og:title" content="SHINE, a visual client for Minecraft">
+<meta property="og:description" content="Skies, filters, wings, HUD and an animated menu. Coming soon for $5.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://void50629-collab.github.io/SHINE/">
+<meta property="og:image" content="https://void50629-collab.github.io/SHINE/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/michroma.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/ui-visuals.webp" as="image">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<a class="skip" href="#skies">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6e4"/><stop offset="1" stop-color="#ffc57d"/></linearGradient>
+    <path id="star" fill="url(#lit)" d="M0-46C4-14 14-4 46 0 14 4 4 14 0 46-4 14-14 4-46 0-14-4-4-14 0-46Z"/>
+    <path id="discord" fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/>
+  </defs>
+</svg>
+
+<header class="top">
+  <a class="mark" href="#top" aria-label="SHINE, back to the top"><svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#star"/></svg><span>SHINE</span></a>
+  <nav aria-label="Sections">
+    <a href="#skies">Skies</a><a href="#filters">Filters</a><a href="#wear">Cosmetics</a><a href="#menu">Menu</a><a href="#hud">HUD</a><a href="#price">Price</a>
+  </nav>
+  <a class="btn small" href="https://dsc.gg/shinehq" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#discord"/></svg>Discord</a>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero" aria-label="Introduction">
+    <canvas id="light" aria-hidden="true"></canvas>
+    <div class="pitch">
+      <h1>Minecraft,<br>in better light</h1>
+      <p class="lead">SHINE is a visual client for Fabric 1.21.11. New skies, color filters, cosmetics and a HUD you arrange yourself.</p>
+      <div class="act">
+        <a class="btn" href="https://dsc.gg/shinehq" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#discord"/></svg>Join the Discord</a>
+        <p>Coming soon for <b>$5</b></p>
+      </div>
+    </div>
+    <div class="client" id="client"><img src="img/ui-visuals.webp" width="1120" height="724" alt="The SHINE menu with the Visuals page open: tiles for Crosshair, Zoom, Fullbright, Color Filter and more"></div>
+    <button class="key" id="open" type="button" aria-pressed="true"><kbd>Right Ctrl</kbd><span id="openText">closes the menu</span></button>
+  </section>
+
+  <section class="block" id="skies">
+    <div class="head">
+      <h2>Pick a sky</h2>
+      <p>One meadow, five skies. SHINE paints the sky and the haze at the horizon. Choose one and this page changes with it.</p>
+    </div>
+    <div class="frame sky">
+      <img id="skyA" src="img/sky-dusk.webp" width="1600" height="800" alt="The Dusk sky in Minecraft">
+      <img id="skyB" src="img/sky-dusk.webp" width="1600" height="800" alt="" aria-hidden="true">
+    </div>
+    <div class="dock dots" role="radiogroup" aria-label="Sky">
+      <button type="button" role="radio" aria-checked="true" data-sky="dusk"><i></i>Dusk</button>
+      <button type="button" role="radio" aria-checked="false" data-sky="blossom"><i></i>Blossom</button>
+      <button type="button" role="radio" aria-checked="false" data-sky="galaxy"><i></i>Galaxy</button>
+      <button type="button" role="radio" aria-checked="false" data-sky="lagoon"><i></i>Lagoon</button>
+      <button type="button" role="radio" aria-checked="false" data-sky="crimson"><i></i>Crimson</button>
+    </div>
+  </section>
+
+  <section class="block" id="filters">
+    <div class="head">
+      <h2>Grade every color</h2>
+      <p>Drag across the picture to compare. Seven looks, plus your own saturation, contrast and brightness. Your HUD keeps its colors.</p>
+    </div>
+    <div class="frame compare" id="compare">
+      <img src="img/filter-plain.webp" width="1400" height="700" alt="Minecraft without a filter" loading="lazy">
+      <img class="after" id="after" src="img/filter-neon.webp" width="1400" height="700" alt="The same view with the Neon filter" loading="lazy">
+      <div class="line" aria-hidden="true"><b></b></div>
+      <input id="slide" type="range" min="0" max="100" value="50" aria-label="Where the filter starts">
+    </div>
+    <div class="dock looks" role="radiogroup" aria-label="Filter">
+      <button type="button" role="radio" aria-checked="true" data-look="neon">Neon</button>
+      <button type="button" role="radio" aria-checked="false" data-look="vivid">Vivid</button>
+      <button type="button" role="radio" aria-checked="false" data-look="golden">Golden</button>
+      <button type="button" role="radio" aria-checked="false" data-look="frost">Frost</button>
+      <button type="button" role="radio" aria-checked="false" data-look="dream">Dream</button>
+      <button type="button" role="radio" aria-checked="false" data-look="retro">Retro</button>
+      <button type="button" role="radio" aria-checked="false" data-look="noir">Noir</button>
+    </div>
+  </section>
+
+  <section class="block" id="wear">
+    <div class="head">
+      <h2>Wear the light</h2>
+      <p>Wings that beat, halos, capes and orbits. Cosmetics show up on your screen only, not for other players.</p>
+    </div>
+    <div class="rack">
+      <figure><img src="img/wear-feather.webp" width="800" height="800" alt="Glowing feather wings" loading="lazy"><figcaption>Feather wings</figcaption></figure>
+      <figure><img src="img/wear-fairy.webp" width="800" height="800" alt="See-through fairy wings" loading="lazy"><figcaption>Fairy wings</figcaption></figure>
+      <figure><img src="img/wear-dragon.webp" width="800" height="800" alt="Golden dragon wings" loading="lazy"><figcaption>Dragon wings</figcaption></figure>
+      <figure><img src="img/wear-rings.webp" width="800" height="800" alt="Glowing rings circling the player" loading="lazy"><figcaption>Orbit, rings</figcaption></figure>
+      <figure><img src="img/wear-spiral.webp" width="800" height="800" alt="Ribbons of light spiralling around the player" loading="lazy"><figcaption>Orbit, spiral</figcaption></figure>
+      <figure><img src="img/wear-halo.webp" width="800" height="800" alt="A halo and a striped SHINE cape" loading="lazy"><figcaption>Halo and cape</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="block moments" aria-label="Effects">
+    <figure class="m1"><img src="img/fx-petals.webp" width="1200" height="600" alt="Pink petals drifting through the air" loading="lazy"><figcaption><b>Ambience</b>Petals, snow, fireflies, stardust or embers around you.</figcaption></figure>
+    <figure class="m2"><img src="img/fx-rings.webp" width="1000" height="645" alt="A glowing star shaped wave under a jumping player" loading="lazy"><figcaption><b>Jump Rings</b>A wave of light under every jump.</figcaption></figure>
+    <figure class="m3"><img src="img/fx-hit.webp" width="1000" height="625" alt="A mob flashing cyan instead of red" loading="lazy"><figcaption><b>Hit Color</b>The red flash, in any color you like.</figcaption></figure>
+    <figure class="m4"><img src="img/fx-hearts.webp" width="1000" height="625" alt="Hearts flying off a mob that was hit" loading="lazy"><figcaption><b>Hit Effects</b>Stars, sparks, hearts or a nova when you land a hit.</figcaption></figure>
+  </section>
+
+  <section class="block" id="menu">
+    <div class="head">
+      <h2>One key, everything in it</h2>
+      <p>Left click switches a module, right click tunes it, middle click gives it a key. Twelve colors, six animated backgrounds.</p>
+    </div>
+    <div class="dock tabs" role="tablist" aria-label="Menu pages">
+      <button type="button" role="tab" aria-selected="true" data-page="style" id="t-style">Style</button>
+      <button type="button" role="tab" aria-selected="false" data-page="hud" id="t-hud">HUD</button>
+      <button type="button" role="tab" aria-selected="false" data-page="cosmetics" id="t-cosmetics">Cosmetics</button>
+      <button type="button" role="tab" aria-selected="false" data-page="spearmace" id="t-spearmace">Spearmace</button>
+    </div>
+    <div class="pages" role="tabpanel" id="panel" aria-labelledby="t-style"><img id="page" src="img/ui-style.webp" width="1120" height="650" alt="The Style page of the SHINE menu" loading="lazy"></div>
+  </section>
+
+  <section class="block" id="hud">
+    <div class="head">
+      <h2>A HUD that makes room</h2>
+      <p>Drag the pieces below, just like in the game. Anything you leave alone moves aside by itself, so nothing overlaps.</p>
+    </div>
+    <div class="screen" id="screen">
+      <img class="p" style="left:1%;top:2%" src="img/hud-mark.webp" width="211" height="41" alt="SHINE watermark">
+      <img class="p" style="left:1%;top:12%" src="img/hud-fps.webp" width="105" height="31" alt="FPS counter">
+      <img class="p wide" style="left:11.2%;top:12%" src="img/hud-cps.webp" width="130" height="31" alt="Clicks per second">
+      <img class="p" style="left:1%;top:20%" src="img/hud-coords.webp" width="192" height="51" alt="Coordinates and compass">
+      <img class="p wide" style="left:33.5%;top:2%" src="img/hud-compass.webp" width="373" height="35" alt="Compass bar">
+      <img class="p right" style="right:1%;top:2%" src="img/hud-clock.webp" width="128" height="31" alt="Clock">
+      <img class="p right" style="right:1%;bottom:16%" src="img/hud-potions.webp" width="191" height="155" alt="Potion effects with the time they have left">
+      <img class="p right wide" style="right:23.8%;bottom:2.5%" src="img/hud-armor.webp" width="246" height="63" alt="Armor and how much is left of it">
+      <img class="p right" style="right:1%;bottom:2.5%" src="img/hud-supplies.webp" width="246" height="63" alt="Totems, apples, pearls and arrows">
+      <div class="p keys" style="left:1%;bottom:2.5%" id="keys" role="img" aria-label="Keystrokes"><i data-k="KeyW">W</i><i data-k="KeyA">A</i><i data-k="KeyS">S</i><i data-k="KeyD">D</i><i data-k="0">LMB</i><i data-k="2">RMB</i><i data-k="Space"></i></div>
+      <p class="hint">Drag a piece. On a keyboard, press W A S D.</p>
+    </div>
+  </section>
+
+  <section class="block" id="modules">
+    <div class="head">
+      <h2>All 47 modules</h2>
+      <p>SHINE changes what you see. It doesn't aim, hit or move for you.</p>
+    </div>
+    <dl>
+      <div><dt>Visuals <i>18</i></dt><dd>Crosshair, Zoom, Fullbright, Color Filter, Motion Blur, Sky Colors, Ambience, Hit Effects, Hit Color, Jump Rings, Swing, Block Outline, View Model, Third Person, Stretched Screen, Low Health Glow, Low Fire, No Hurt Shake</dd></div>
+      <div><dt>HUD <i>14</i></dt><dd>Watermark, Module List, FPS, CPS, Ping, Speed, Clock, Coordinates, Compass, Keystrokes, Supplies, Armor, Potion Effects, Notifications</dd></div>
+      <div><dt>Utility <i>6</i></dt><dd>Auto Reconnect, Better Chat, Chat Timestamps, Death Point, Gear Warning, Copy Coordinates</dd></div>
+      <div><dt>Cosmetics <i>5</i></dt><dd>Cape, Wings, Halo, Orbit, Trail</dd></div>
+      <div><dt>Spearmace <i>2</i></dt><dd>Smash Meter, Cooldowns</dd></div>
+      <div><dt>Misc <i>2</i></dt><dd>Time Changer, Weather Changer</dd></div>
+    </dl>
+  </section>
+
+  <section class="price" id="price">
+    <p class="num"><sup>$</sup>5</p>
+    <h2>Coming soon</h2>
+    <p class="lead">SHINE isn't on sale yet. Updates are posted on the Discord.</p>
+    <a class="btn" href="https://dsc.gg/shinehq" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#discord"/></svg>Join the Discord</a>
+    <dl class="needs">
+      <div><dt>Game</dt><dd>Minecraft Java 1.21.11</dd></div>
+      <div><dt>Loader</dt><dd>Fabric Loader, Fabric API</dd></div>
+      <div><dt>Java</dt><dd>21</dd></div>
+    </dl>
+    <p class="note">Servers set their own rules. Check which mods yours allows.</p>
+  </section>
+</main>
+
+<footer>
+  <a class="mark" href="#top" aria-label="Back to the top"><svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#star"/></svg><span>SHINE</span></a>
+  <p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+  <a href="https://dsc.gg/shinehq" target="_blank" rel="noopener">dsc.gg/shinehq</a>
+</footer>
+<script src="light.js?v=3"></script>
+<script src="script.js?v=3"></script>
+</body>
+</html>
