@@ -1,4 +1,4 @@
-// What is in the client: themes, skies, filters and all 47 modules, with the names and settings they have in the game.
+// What the website shows of the client: themes, skies, filters and some of the 47 modules, with the names and settings they have in the game.
 
 /** name, description, two accents, surface. */
 export const THEMES = [
@@ -32,30 +32,28 @@ export const FILTERS = {
 
 const pick = (name, value, ...options) => ({ name, value, options }), slide = (name, value, min, max, step = 1, unit = '') => ({ name, value, min, max, step, unit }), flip = (name, value) => ({ name, value });
 
+/** How many more modules a category has in the client. Categories without any module here are locked on the website. */
+export const MORE = { Visuals: 11, HUD: 7, Utility: 3 };
+
 /** name, description, on at the start, shown on this page, settings */
 export const CATEGORIES = {
   Visuals: [
     ['Crosshair', 'Design your own crosshair', 0, 1, pick('Shape', 'Cross', 'Cross', 'Ring', 'Sparkle', 'Dot'), slide('Size', 7, 2, 24), slide('Thickness', 2, 1, 6), slide('Gap', 4, 0, 14), flip('Center dot', false)],
-    ['Zoom', 'Hold the key to look closer', 0, 1, slide('Zoom', 4, 1.5, 12, .5, 'x')],
-    ['Fullbright', 'Lights up caves and nights', 0, 1],
     ['Color Filter', 'Changes the colors of the whole world', 0, 1, pick('Style', 'Vivid', ...Object.keys(FILTERS)), slide('Strength', 100, 10, 100, 5, '%'), slide('Saturation', 100, 0, 200, 5, '%'), slide('Contrast', 100, 60, 150, 5, '%'), slide('Brightness', 100, 60, 150, 5, '%'), slide('Dark corners', 0, 0, 100, 5, '%')],
     ['Motion Blur', 'Smooth trails when you look around', 0, 1, slide('Strength', 50, 10, 90, 5, '%')],
     ['Sky Colors', 'Paints the sky and the horizon', 1, 1, pick('Sky', 'Theme', 'Dusk', 'Blossom', 'Galaxy', 'Lagoon', 'Crimson', 'Theme'), slide('Stars', 30, 0, 100, 5, '%')],
     ['Ambience', 'Fireflies, petals, snow or stars around you', 1, 1, pick('Style', 'Fireflies', 'Fireflies', 'Petals', 'Snow', 'Stardust', 'Embers'), slide('Amount', 160, 20, 400, 10), slide('Size', 100, 50, 250, 10, '%')],
     ['Hit Effects', 'A burst of light when you hit something', 1, 1, pick('Style', 'Stars', 'Stars', 'Sparks', 'Hearts', 'Nova'), slide('Amount', 14, 4, 40), slide('Size', 100, 50, 200, 10, '%')],
-    ['Hit Color', 'Recolors the red flash on damage', 1, 1],
     ['Jump Rings', 'Waves of light when you jump and land', 1, 1, pick('Style', 'Ring', 'Ring', 'Ripple', 'Star'), pick('When', 'Jump and land', 'Jump', 'Land', 'Jump and land'), slide('Size', 1.5, .5, 4, .25), slide('Duration', .8, .3, 2, .1, 's')],
-    ['Swing', 'New animations for swinging items', 1, 1, pick('Style', 'Smooth', 'Normal', 'Smooth', 'Slash', 'Spin', 'Push', 'None'), slide('Speed', 70, 25, 200, 5, '%'), slide('Strength', 100, 30, 160, 5, '%')],
-    ['Block Outline', 'Colors the edges of the block you look at', 0, 0], ['View Model', 'Moves and resizes what you hold', 0, 0],
-    ['Third Person', 'Camera distance and a smooth F5', 0, 1, slide('Distance', 6, 3, 14, .5)],
-    ['Stretched Screen', 'A wider look, like 4:3 on a wide screen', 0, 1, slide('Stretch', 133, 100, 180, 1, '%')],
-    ['Low Health Glow', 'The screen edge glows when you are low', 0, 1, slide('Strength', 70, 20, 100, 5, '%')],
-    ['Low Fire', 'Keeps flames out of your view while you burn', 0, 0], ['No Hurt Shake', 'Your view stays still when you take damage', 0, 0],
   ],
   HUD: [
-    ['Watermark', 'The SHINE logo in a corner of your screen', 1, 1], ['Module List', 'The names of everything that is switched on', 1, 1], ['FPS', 'Frames per second', 1, 1], ['CPS', 'Clicks per second', 1, 1],
-    ['Ping', 'Your connection to the server', 0, 0], ['Speed', 'How fast you are moving', 0, 1], ['Clock', 'The time where you are', 1, 1], ['Coordinates', 'Where you are in the world', 1, 1], ['Compass', 'Directions at the top of your screen', 1, 1],
-    ['Keystrokes', 'Shows the keys you press', 1, 1], ['Supplies', 'Counts totems, pearls, arrows and more', 0, 0], ['Armor', 'Your armor and how much is left of it', 0, 0], ['Potion Effects', 'Active effects and how long they last', 0, 0], ['Notifications', 'Cards that tell you what just happened', 1, 1],
+    ['FPS', 'Frames per second', 1, 1],
+    ['Coordinates', 'Where you are in the world', 1, 1],
+    ['Compass', 'Directions at the top of your screen', 1, 1],
+    ['Keystrokes', 'Shows the keys you press', 1, 1],
+    ['Armor', 'Your armor and how much is left of it', 0, 0],
+    ['Potion Effects', 'Active effects and how long they last', 0, 0],
+    ['Notifications', 'Cards that tell you what just happened', 1, 1],
   ],
   Cosmetics: [
     ['Cape', 'A SHINE cape that only you can see', 0, 1, pick('Design', 'Sunrise', 'Sunrise', 'Star', 'Stripes')],
@@ -64,9 +62,13 @@ export const CATEGORIES = {
     ['Orbit', 'Lights circling around you that only you see', 0, 1, pick('Style', 'Sparkles', 'Sparkles', 'Rings', 'Spiral'), slide('Amount', 3, 1, 6), slide('Distance', 100, 60, 160, 5, '%'), slide('Speed', 100, 10, 300, 10, '%')],
     ['Trail', 'Leaves particles behind you, only on your screen', 1, 1, pick('Style', 'Shine', 'Shine', 'Stars', 'Flames', 'Hearts', 'Notes', 'Snow'), slide('Amount', 2, 1, 6)],
   ],
-  Spearmace: [['Smash Meter', 'Fall height and bonus damage of your mace', 0, 0], ['Cooldowns', 'When charges, pearls and shields are ready', 0, 0]],
-  Utility: [['Auto Reconnect', 'Rejoins a server when the connection drops', 0, 0], ['Better Chat', 'Longer history, stacked repeats and name alerts', 0, 0], ['Chat Timestamps', 'Shows when each chat message came in', 0, 0], ['Death Point', 'Remembers where you died and points you back', 0, 0], ['Gear Warning', 'Warns you before your armor or tool breaks', 0, 0], ['Copy Coordinates', 'Click or press its key to copy where you are', 0, 0]],
-  Misc: [['Time Changer', 'Changes the time of day, only on your screen', 0, 1, pick('Time', 'Sunset', 'Sunrise', 'Noon', 'Sunset', 'Midnight')], ['Weather Changer', 'Changes the weather, only on your screen', 0, 1, pick('Weather', 'Rain', 'Clear', 'Rain', 'Snow')]],
+  Spearmace: [],
+  Utility: [
+    ['Auto Reconnect', 'Rejoins a server when the connection drops', 0, 0],
+    ['Better Chat', 'Longer history, stacked repeats and name alerts', 0, 0],
+    ['Death Point', 'Remembers where you died and points you back', 0, 0],
+  ],
+  Misc: [],
 };
 /** Every module by name, with its settings as {name: value}. */
 export const MODS = {};

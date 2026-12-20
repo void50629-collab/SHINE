@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SHINE, a visual client for Minecraft 1.21.11</title>
-<meta name="description" content="SHINE is a visual client for Minecraft 1.21.11 on Fabric: 12 themes, wings, HUD and 47 modules. Try the menu on this page. Coming soon for $4.99.">
+<meta name="description" content="A Fabric client for Minecraft 1.21.11 with its own menu, HUD, wings, capes and 12 color themes. You can try the menu on this page. Coming soon for $4.99.">
 <meta name="theme-color" content="#0a0705">
 <meta property="og:title" content="SHINE, a visual client for Minecraft">
-<meta property="og:description" content="12 themes, wings, HUD and 47 modules. Try the menu right on the page. Coming soon for $4.99.">
+<meta property="og:description" content="Menu, HUD, wings, capes and 12 color themes. You can try the menu on the page. Coming soon for $4.99.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://void50629-collab.github.io/SHINE/">
 <meta property="og:image" content="https://void50629-collab.github.io/SHINE/img/share.jpg">
@@ -16,9 +16,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/michroma.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body class="loading">
+<script>document.documentElement.classList.add('js')</script>
 <noscript><style>.loading .top, .loading .foot { opacity: 1; translate: none; } h1 span { animation: none; }</style></noscript>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -33,7 +34,7 @@
 <header class="top">
   <a class="skip" href="#price">Skip to the price</a>
   <a class="brand" href="#top" aria-label="SHINE, back to the top"><svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#star"/></svg><b>SHINE</b></a>
-  <nav aria-label="Page"><a href="#menu">Menu</a><a href="#themes">Themes</a><a href="#wear">Wings</a><a href="#hud">HUD</a><a href="#price">Price</a></nav>
+  <nav aria-label="Page"><a href="#menu">Menu</a><a href="#shots">Screenshots</a><a href="#themes">Themes</a><a href="#all">Modules</a><a href="#info">Install</a><a href="#price">Price</a></nav>
   <button type="button" class="quiet" id="sound" aria-pressed="false">Sound off</button>
   <a class="pill solid" href="https://dsc.gg/shinehq" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#discord"/></svg>Discord</a>
 </header>
@@ -43,8 +44,8 @@
     <div class="stage">
       <h1 aria-label="SHINE" class="cast"><span>S</span><span>H</span><i class="gap"><svg viewBox="-50 -50 100 100"><use href="#star"/></svg></i><span>N</span><span>E</span></h1>
       <div class="foot">
-        <p class="say">A visual client for Minecraft 1.21.11.<br><b>$4.99, coming soon.</b></p>
-        <a class="pill solid big" href="https://dsc.gg/shinehq" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#discord"/></svg>dsc.gg/shinehq</a>
+        <p class="say">A client for Minecraft 1.21.11 that changes how your game looks.<br><b>Not out yet. It will cost $4.99.</b></p>
+        <a class="pill solid big" href="https://dsc.gg/shinehq" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#discord"/></svg>Join the Discord</a>
       </div>
     </div>
   </section>
@@ -53,7 +54,20 @@
     <div class="stage">
       <div id="gui" role="group" aria-label="The SHINE menu"></div>
       <div id="ghost" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 2 20 12.5 12.6 14 9 21Z"/></svg></div>
-      <h2 id="menuTitle" class="under">The menu from the client. <b>Click it, it runs this page.</b></h2>
+      <h2 id="menuTitle" class="under"><span class="mouse">The menu from the game, with some of its modules. Right click one for its settings.</span><span class="touch">The menu from the game, with some of its modules. The sliders open the settings.</span></h2>
+    </div>
+  </section>
+
+  <section id="shots" class="read" aria-labelledby="shotsTitle">
+    <h2 id="shotsTitle" class="title">In the game</h2>
+    <p class="lead">Screenshots from 1.21.11 with nothing but SHINE and Fabric API installed. No shaders, no texture pack.</p>
+    <div class="shots">
+    <figure class="s-wings"><a href="img/wings.webp" target="_blank"><img src="img/wings.webp" width="1060" height="660" alt="A player from behind with glowing feather wings and an orange cape" loading="lazy"></a><figcaption>Feather wings and a cape. Only you can see them.</figcaption></figure>
+    <figure class="s-rings"><a href="img/rings.webp" target="_blank"><img src="img/rings.webp" width="1060" height="670" alt="Two glowing circles on the grass around a player" loading="lazy"></a><figcaption>Jump Rings, right after landing</figcaption></figure>
+    <figure class="s-hud"><a href="img/hud.webp" target="_blank"><img src="img/hud.webp" width="1920" height="1061" alt="The HUD over a meadow: FPS, CPS, ping, speed, clock, coordinates, compass, keystrokes and two notifications" loading="lazy"></a><figcaption>The HUD. You can move and resize every part of it.</figcaption></figure>
+    <figure class="s-menu"><a href="img/menu.webp" target="_blank"><img src="img/menu.webp" width="1520" height="855" alt="The orange SHINE menu in front of the blurred game" loading="lazy"></a><figcaption>The menu. Right Control opens it.</figcaption></figure>
+    <figure class="s-orbit"><a href="img/orbit.webp" target="_blank"><img src="img/orbit.webp" width="1060" height="740" alt="Two glowing rings crossing around a player at night" loading="lazy"></a><figcaption>Orbit at night, set to Rings</figcaption></figure>
+    <figure class="s-sky"><a href="img/sky.webp" target="_blank"><img src="img/sky.webp" width="1920" height="1061" alt="A purple sky with an orange horizon over a meadow" loading="lazy"></a><figcaption>Sky Colors, set to Dusk</figcaption></figure>
     </div>
   </section>
 
@@ -80,23 +94,44 @@
       </div>
       <div class="low">
         <h2 class="giant" id="hudTitle">Press a key</h2>
-        <p class="say"><span class="mouse">WASD, space or your mouse. The HUD shows it, and every click throws light.</span><span class="touch">Tap the keys. The HUD shows it, and every tap throws light.</span></p>
+        <p class="say"><span class="mouse">W, A, S, D, space or a mouse button. The Keystrokes module shows them on your screen like this. The sparks when you click are Hit Effects:</span><span class="touch">The Keystrokes module shows your keys on the screen like this. The sparks when you tap are Hit Effects:</span></p>
         <div class="picks" id="hits" role="radiogroup" aria-label="Hit effect"></div>
         <dl class="nums"><div><dd id="cps">0</dd><dt>CPS</dt></div><div><dd id="fps">60</dd><dt>FPS</dt></div><div><dd id="clock">00:00</dd><dt>Clock</dt></div></dl>
       </div>
     </div>
   </section>
 
-  <section id="all" aria-labelledby="allTitle"><h2 id="allTitle">47 modules. <span>Touch one.</span></h2><div id="rows"></div></section>
+  <section id="all" class="read" aria-labelledby="allTitle">
+    <h2 id="allTitle" class="title">Some of the modules</h2>
+    <p class="lead">SHINE has 47 of them. Click one to open it in the menu further up.</p>
+    <div id="list"></div>
+  </section>
+
+  <section id="info" class="read" aria-labelledby="infoTitle">
+    <h2 id="infoTitle" class="title">How to install it</h2>
+    <div class="info">
+      <ol>
+        <li>Install <a href="https://fabricmc.net/use/installer/" target="_blank" rel="noopener">Fabric Loader</a> for Minecraft Java 1.21.11.</li>
+        <li>Put the SHINE jar and <a href="https://modrinth.com/mod/fabric-api" target="_blank" rel="noopener">Fabric API</a> into your mods folder.</li>
+        <li>Start the game and press Right Control. You can change that key in the settings.</li>
+      </ol>
+      <dl>
+        <div><dt>Can other players see my wings?</dt><dd>No. Wings, capes, halos and trails show on your screen only.</dd></div>
+        <div><dt>Can I use it on servers?</dt><dd>Every server has its own rules, so check which mods yours allows. Nothing in SHINE aims, fights or moves for you.</dd></div>
+        <div><dt>My PC is slow.</dt><dd>Turn on Performance mode on the Style page. It switches off the glow, the moving background and the animations.</dd></div>
+        <div><dt>Something else?</dt><dd>Ask on <a href="https://dsc.gg/shinehq" target="_blank" rel="noopener">the Discord</a>.</dd></div>
+      </dl>
+    </div>
+  </section>
 
   <section id="price" aria-labelledby="priceTitle">
     <div class="stage">
       <p class="tag" id="tag"><sup>$</sup>4.99</p>
       <div class="end">
         <h2 class="giant" id="priceTitle">Coming soon</h2>
-        <p class="say">Not on sale yet. The Discord gets the news first.</p>
+        <p class="say">Join the Discord to hear when you can buy it.</p>
         <a class="pill solid big" href="https://dsc.gg/shinehq" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#discord"/></svg>dsc.gg/shinehq</a>
-        <p class="fine">For Minecraft Java 1.21.11 with Fabric Loader, Fabric API and Java 21. Cosmetics show on your screen only. Servers set their own rules, so check which mods yours allows.</p>
+        <p class="fine">Needs Minecraft Java 1.21.11, Fabric Loader, Fabric API and Java 21.</p>
         <p class="fine">NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
       </div>
     </div>
@@ -106,6 +141,6 @@
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="crosshair" aria-hidden="true" hidden></div>
 <div id="toasts" role="status"></div>
-<script type="module" src="js/main.js?v=9"></script>
+<script type="module" src="js/main.js?v=10"></script>
 </body>
 </html>

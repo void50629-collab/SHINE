@@ -14,7 +14,10 @@ export function openShop(link = LINK) {
   const buy = document.createElement('a'); buy.id = 'buy'; buy.className = 'pill solid big'; buy.href = href; buy.target = '_blank'; buy.rel = 'noopener'; buy.textContent = `Buy on Gumroad for $${PRICE}`;
   const row = document.createElement('div'); row.className = 'row'; discord.before(row); row.append(buy, discord); discord.classList.remove('solid');
   $('#priceTitle').textContent = 'Out now';
-  $('.end .say').textContent = 'Opens on Gumroad. Questions and updates are on the Discord.';
-  $('.foot .say b').textContent = `$${PRICE}, out now.`;
+  $('.end .say').textContent = 'The button opens Gumroad. Questions go on the Discord.';
+  $('.foot .say b').textContent = `Out now for $${PRICE}.`;
   return true;
 }
+
+/** What to say about locked modules: "Buy SHINE to unlock it." and how, or that it isn't out yet. */
+export const locked = (what = 'it', link = LINK) => `Buy SHINE to unlock ${what}. ${product(link) ? `<a href="${product(link)}" target="_blank" rel="noopener">$${PRICE} on Gumroad</a>` : `Coming soon for $${PRICE}.`}`;

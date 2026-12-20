@@ -1,11 +1,12 @@
 // One star travels down the page. Every section tells it where to be, and what it shines through.
-import { Sky } from './light.js?v=9';
-import { Fx } from './fx.js?v=9';
-import { Wings } from './wings.js?v=9';
-import { THEMES, FILTERS, MODS } from './client.js?v=9';
-import { Menu } from './menu.js?v=9';
-import { toggleSound, sfx } from './sound.js?v=9';
-import { openShop } from './shop.js?v=9';
+import { Sky } from './light.js?v=10';
+import { Fx } from './fx.js?v=10';
+import { Wings } from './wings.js?v=10';
+import { THEMES, FILTERS, MODS, CATEGORIES, MORE } from './client.js?v=10';
+import { Menu } from './menu.js?v=10';
+import { icon } from './icons.js?v=10';
+import { toggleSound, sfx } from './sound.js?v=10';
+import { openShop, locked } from './shop.js?v=10';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], root = document.documentElement;
 const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, mix = (a, b, t) => a + (b - a) * t, smooth = (a, b, v) => { v = clamp((v - a) / (b - a)); return v * v * (3 - 2 * v); };
@@ -21,7 +22,7 @@ try { sky = new Sky($('#sky')); } catch (e) { console.warn(e); document.body.cla
 /* ---------------------------------------------------------------- themes */
 // which of the client's moving backgrounds goes with which light
 const BACK = ['Sunrise', 'Aurora', 'Drift', 'Stars', 'Aurora', 'Sunrise', 'Drift', 'Sparks', 'Drift', 'Stars', 'Sunrise', 'Stars'];
-let theme = -1, hue = null, colors;
+let theme = -1, hue = null, colors, mine = [0, null];  // mine: what the visitor picked, the page goes back to it after the tour of the themes
 const linear = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
 const hsl = (h, s, l) => { const f = n => { const k = (n + h * 12) % 12; return Math.round(255 * (l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0'); }; return '#' + f(0) + f(8) + f(4); };
 function dress(t, kind, from, air) {
@@ -36,15 +37,15 @@ const setHue = v => { hue = v; dress({ a: hsl(v, 1, .62), b: hsl((v + .07) % 1, 
 
 /* ---------------------------------------------------------------- menu */
 const toast = (name, text, on) => {
-  if (!MODS.Notifications.on) return; const d = document.createElement('div'); d.className = on ? 'lit' : ''; d.innerHTML = `<svg viewBox="-50 -50 100 100"><use href="#star"/></svg><span><b></b></span>`; d.querySelector('b').textContent = name; d.querySelector('span').append(text);
+  if (!MODS.Notifications.on) return; const d = document.createElement('div'); d.className = on ? 'lit' : ''; d.innerHTML = `${icon(name)}<span><b></b></span>`; d.querySelector('b').textContent = name; d.querySelector('span').append(text);
   const box = $('#toasts'); box.append(d); if (box.children.length > 3) box.firstChild.remove(); setTimeout(() => { d.classList.add('out'); setTimeout(() => d.remove(), 350); }, 2200);
 };
 MODS.Wings.on = false; MODS.Notifications.on = true;
-for (const n of ['Zoom', 'Fullbright', 'Motion Blur', 'Sky Colors', 'Hit Color', 'Jump Rings', 'Swing', 'Third Person', 'Stretched Screen', 'Low Health Glow', 'Watermark', 'Module List', 'FPS', 'CPS', 'Speed', 'Clock', 'Coordinates', 'Compass', 'Keystrokes', 'Cape', 'Time Changer', 'Weather Changer']) MODS[n].here = false;
+for (const n of ['Motion Blur', 'Sky Colors', 'Jump Rings', 'FPS', 'Coordinates', 'Compass', 'Keystrokes', 'Cape']) MODS[n].here = false;
 function apply() {
   const f = MODS['Color Filter'], [sat, con, bri] = FILTERS[f.set.Style], k = f.set.Strength / 100;
   $('#sky').style.filter = $('#wings').style.filter = f.on ? `saturate(${mix(1, sat, k) * f.set.Saturation / 100}) contrast(${mix(1, con, k) * f.set.Contrast / 100}) brightness(${mix(1, bri, k) * f.set.Brightness / 100})${f.set.Style === 'Golden' ? ' sepia(.35)' : f.set.Style === 'Retro' ? ' sepia(.5)' : f.set.Style === 'Frost' ? ' hue-rotate(-14deg)' : ''}` : '';
-  const air = MODS.Ambience; fx.airOn = air.on; if (air.touched) fx.setAir(air.set.Style); if (fx.amount !== air.set.Amount / 160) { fx.amount = air.set.Amount / 160; fx.fill(); }
+  const air = MODS.Ambience; fx.airOn = air.on; if (air.touched) fx.setAir(air.set.Style); const amount = air.set.Amount / 300; if (fx.amount !== amount) { fx.amount = amount; fx.fill(); }
   fx.trailOn = MODS.Trail.on && !touch && !still; fx.trail = MODS.Trail.set.Style; wings.size = MODS.Wings.set.Size / 100; wings.beat = MODS.Wings.set.Beat / 100;
   $$('#hits button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === MODS['Hit Effects'].set.Style));
   const c = MODS.Crosshair, el = $('#crosshair'), s = c.set.Size * 1.6 + c.set.Gap, w = c.set.Thickness, g = c.set.Gap, r = s + 8; el.hidden = !c.on || touch; document.body.classList.toggle('aim', c.on && !touch);
@@ -52,8 +53,8 @@ function apply() {
   el.innerHTML = `<svg width="${r * 2}" height="${r * 2}" viewBox="${-r} ${-r} ${r * 2} ${r * 2}" style="margin:${-r}px">${shape}${c.set['Center dot'] ? `<circle r="${w * .8}"/>` : ''}</svg>`;
 }
 const menu = new Menu($('#gui'), {
-  toggle(m) { m.on = !m.on; sfx(m.on ? 'on' : 'off'); menu.sync(m); apply(); toast(m.name, m.on ? 'Switched on' : 'Switched off', m.on); },
-  set() { apply(); }, theme(i) { setTheme(i, where); }, hue: setHue, close() {}, state: () => ({ theme, hue }),
+  toggle(m) { m.on = !m.on; sfx(m.on ? 'on' : 'off'); menu.sync(m); apply(); toast(m.name, m.on ? 'On' : 'Off', m.on); },
+  set() { apply(); }, theme(i) { mine = [i, null]; setTheme(i, where); }, hue(v) { mine = [theme, v]; setHue(v); }, close() {}, state: () => ({ theme, hue }),
   scene(s) { sky?.paint(colors, s, where); },
 });
 let touched = false; const gui = $('#gui'), where = [.5, .5];
@@ -79,21 +80,22 @@ let demoAt = 0;
 $$('h1 span').forEach((s, i) => { s.style.setProperty('--i', [1, 0, 0, 1][i]); s.style.setProperty('--d', [1.9, .95, -.95, -1.9][i]); });
 const spot = i => { const f = i / 11; return W > H ? [.1 + .8 * f, .6 - .42 * Math.sin(Math.PI * (.07 + .86 * f))] : [.08 + .84 * f, .46 - .24 * Math.sin(Math.PI * (.07 + .86 * f))]; };
 $('#arc').innerHTML = THEMES.map((t, i) => `<button type="button" role="radio" aria-checked="false" aria-label="${t.name}" style="--oa:${t.a};--ob:${t.b}"><i></i><span>${t.name}</span></button>`).join('');
-$$('#arc button').forEach((b, i) => b.onclick = () => { const s = box.themes; scrollTo({ top: s.top + (i + .5) / 12 * (s.height - H), behavior: still ? 'auto' : 'smooth' }); });
-const WEAR = [['Feather', 'Feather', 'Feathers that beat faster while you run.'], ['Fairy', 'Fairy', 'Thin, see-through and bright at the edges.'], ['Dragon', 'Dragon', 'Bone, skin and a claw on every wrist.'], ['Halo', 'Halo', 'A ring above you, and ribbons that climb around you.']];
+$$('#arc button').forEach((b, i) => b.onclick = () => { mine = [i, null]; const s = box.themes; scrollTo({ top: s.top + (i + .5) / 12 * (s.height - H), behavior: still ? 'auto' : 'smooth' }); });
+const WEAR = [['Feather', 'Feather wings', 'They flap faster when you run.'], ['Fairy', 'Fairy wings', 'See-through, with bright edges.'], ['Dragon', 'Dragon wings', 'Size and flapping speed can be changed, like on the other two.'], ['Halo', 'Halo and Orbit', 'A ring over your head and ribbons around you. They are two modules, so you can use just one.']];
 $('#hits').innerHTML = ['Stars', 'Sparks', 'Hearts', 'Nova'].map(v => `<button type="button" data-v="${v}">${v}</button>`).join('');
 $$('#hits button').forEach(b => b.onclick = () => { MODS['Hit Effects'].set.Style = b.dataset.v; MODS['Hit Effects'].on = true; apply(); sfx('tick'); });
-const names = Object.keys(MODS), rows = [0, 1, 2, 3].map(r => names.filter((_, i) => i % 4 === r));
-$('#rows').innerHTML = rows.map((l, r) => `<div class="mrow">${[0, 1, 2].map(k => l.map(n => `<button type="button" ${k ? 'tabindex="-1" aria-hidden="true"' : ''}>${n}</button>`).join('')).join('')}</div>`).join('');
-const marquee = $$('.mrow').map((el, i) => ({ el, x: 0, dir: i % 2 ? 1 : -1, speed: 34 + i * 9 }));
-$('#rows').addEventListener('click', e => { if (e.target.tagName === 'BUTTON') toast(e.target.textContent, MODS[e.target.textContent].text, true); });
+$('#list').innerHTML = Object.entries(CATEGORIES).map(([name, list]) => `<section class="c-${name.toLowerCase()}"><h3>${name}</h3><ul>${list.map(m => `<li><button type="button" data-mod="${m.name}">${icon(m.name)}<span><b>${m.name}</b>${m.text}</span></button></li>`).join('')}${!list.length || MORE[name] ? `<li class="shut">${icon('Lock')}<span><b>${list.length ? MORE[name] + ' more' : 'Locked'}</b>${locked(list.length ? 'them' : 'it')}</span></li>` : ''}</ul></section>`).join('');
+$('#list').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; touched = true; gui.classList.add('live'); menu.find(MODS[b.dataset.mod]); sfx('tick'); scrollTo({ top: box.menu.top + .3 * (box.menu.height - H), behavior: 'auto' }); });
+// pictures and lists come up once when you reach them
+const seen = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('seen'); seen.unobserve(e.target); } }), { rootMargin: '0px 0px -4% 0px' });
+$$('.shots figure, #list section, .info > *').forEach(e => seen.observe(e));
 
 /* ---------------------------------------------------------------- layout and scroll */
-const ids = ['top', 'menu', 'themes', 'wear', 'hud', 'all', 'price'], box = {}, at = {}; let section = 'top', sy = scrollY, lastY = scrollY, speed = 0;
+const ids = ['top', 'menu', 'shots', 'themes', 'wear', 'hud', 'all', 'info', 'price'], box = {}, at = {}; let section = 'top', sy = scrollY, lastY = scrollY, speed = 0;
 function layout() {
   W = innerWidth; H = innerHeight; for (const id of ids) { const e = document.getElementById(id); box[id] = { top: e.offsetTop, height: e.offsetHeight }; }
   sky?.size(W, H); fx.size(W, H); wings.resize(W, H); $$('#arc button').forEach((b, i) => { const [x, y] = spot(i); b.style.left = x * 100 + '%'; b.style.top = y * 100 + '%'; });
-  $('.gbox').style.setProperty('--fit', W > 900 ? Math.min(1.25, (W - 60) / 1120, (H - 148) / 724) : 1); marquee.forEach(m => m.width = m.el.scrollWidth / 3);
+  $('.gbox').style.setProperty('--fit', W > 900 ? Math.min(1.25, (W - 60) / 1120, (H - 148) / 724) : 1);
   const gap = $('.gap').getBoundingClientRect(); heroX = (gap.left + gap.width / 2) / W; heroS = gap.width / H * .66;
 }
 let heroX = .5, heroS = .28, wearing = -1;
@@ -107,7 +109,7 @@ function aim(time) {
     case 'themes': { const k = clamp(p * 12 - .5, 0, 11), n = Math.floor(k), f = n + smooth(.22, .78, k - n), [x, y] = spot(f); return [x, y, tall ? .08 : .15, 1.1]; }
     case 'wear': return tall ? [.5, .36, .1, 1.1] : [.6, .5, .17, 1.15];
     case 'hud': return tall ? [.5, .22, .14, .9] : [.74, .46, .3, .85];
-    case 'all': return tall ? [.5 + .3 * Math.sin(time * .2), .84, .1, .9] : [.34 + .12 * Math.sin(time * .2), 0, .15, .85];
+    case 'shots': case 'all': case 'info': return [tall ? .8 : .88, -.16, .1, .7];
     default: return [.5, mix(.5, tall ? .31 : .345, out(p * 1.6)), mix(.1, tall ? .2 : .285, out(p * 1.6)), 1.15];
   }
 }
@@ -119,7 +121,7 @@ function frame(ms) {
   if (!document.body.classList.contains('loading')) born = Math.min(1, born + dt / 1.7);
   sy = still || Math.abs(scrollY - sy) > H * 3 ? scrollY : ease(sy, scrollY, 11, dt); const moved = sy - lastY; lastY = sy; speed = ease(speed, dt ? moved / dt : 0, 8, dt);
   for (const id of ids) { const b = box[id]; at[id] = clamp((sy - b.top) / Math.max(1, b.height - H)); if (sy + H * .5 >= b.top) section = id; }
-  if (frame.at !== section) { frame.at = section; $$('nav a').forEach(a => a.classList.toggle('now', a.hash === '#' + section)); }
+  if (frame.at !== section) { if (frame.at === 'themes') { if (mine[1] !== null) { theme = mine[0]; setHue(mine[1]); } else setTheme(mine[0], [now.x, now.y]); } frame.at = section; document.body.classList.toggle('reading', ['shots', 'all', 'info'].includes(section)); $$('nav a').forEach(a => a.classList.toggle('now', a.hash === '#' + section)); }
 
   // hero: the letters part and let you through
   if (sy < box.menu.top) { const p = smooth(.08, .85, at.top); $$('h1 span').forEach((s, i) => s.style.transform = `translateX(${[-1, -.62, .62, 1][i] * p * 62}vw) scale(${1 + p * .5})`); const foot = $('.foot').style, seen = 1 - smooth(.04, .3, at.top); foot.opacity = born < 1 ? '' : seen; foot.transition = born < 1 ? '' : 'none'; foot.visibility = seen ? '' : 'hidden'; }
@@ -128,7 +130,6 @@ function frame(ms) {
   if (near) { const e = out((sy - box.menu.top + H * .75) / (H * 1.15)); gui.style.transform = e > .998 ? 'none' : `translateY(${(1 - e) * 46}vh) rotateX(${(1 - e) * 52}deg) scale(${mix(.72, 1, e)})`; gui.style.opacity = clamp(e * 1.6); menu.frame(time, linear(colors.a), linear(colors.b)); if (section === 'menu' && at.menu > .32 && ms - demoAt > 2500) demo(); }
   if (section === 'themes') { const i = clamp(Math.floor(at.themes * 12), 0, 11); if (i !== shown) { shown = i; split($('#themeName'), THEMES[i].name); say($('#themeText'), THEMES[i].text); setTheme(i, spot(i)); } } else if (shown >= 0 && !near) shown = section === 'wear' || section === 'top' ? -1 : shown;
   if (section === 'wear') { const i = clamp(Math.floor(at.wear * 4), 0, 3); if (i !== wearing) { wearing = i; split($('#wearName'), WEAR[i][1]); say($('#wearText'), WEAR[i][2]); } } else wearing = -1;
-  for (const m of marquee) { if (sy + H < box.all.top || sy > box.all.top + box.all.height) break; m.x += (m.dir * m.speed + m.dir * Math.abs(speed) * .35) * dt; const x = ((m.x % m.width) + m.width) % m.width - m.width; m.el.style.transform = `translateX(${x}px) skewX(${clamp(-speed / 260, -14, 14) * m.dir}deg)`; }
 
   // the star follows, and leans a little towards your cursor
   const [x, y, s, p] = aim(time), rate = section === 'themes' || section === 'top' ? 9 : 4.5; mouse.sx = ease(mouse.sx, touch ? 0 : mouse.x - .5, 3, dt); mouse.sy = ease(mouse.sy, touch ? 0 : mouse.y - .5, 3, dt);
@@ -183,7 +184,7 @@ for (const t of ['pointerup', 'pointercancel']) addEventListener(t, e => { key('
 $('#hud').addEventListener('contextmenu', e => e.preventDefault());
 addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; mouse.x = e.clientX / W; mouse.y = e.clientY / H; fx.follow(e.clientX, e.clientY, Math.hypot(e.clientX - mouse.px, e.clientY - mouse.py)); mouse.px = e.clientX; mouse.py = e.clientY; $('#crosshair').style.transform = `translate(${e.clientX + 40}px,${e.clientY + 40}px)`; });
 $('#sound').onclick = e => { const on = toggleSound(); e.target.textContent = on ? 'Sound on' : 'Sound off'; e.target.setAttribute('aria-pressed', on); sfx('on'); };
-$$('nav a, .brand, .skip').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const b = box[a.hash.slice(1)], more = { menu: .35, hud: .3, price: 1 }[a.hash.slice(1)] || 0; scrollTo({ top: b.top + more * (b.height - H), behavior: still || Math.abs(b.top - scrollY) > H * 6 ? 'auto' : 'smooth' }); }));
+$$('nav a, .brand, .skip').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const b = box[a.hash.slice(1)], more = { menu: .3, hud: .3, price: 1 }[a.hash.slice(1)] || 0; scrollTo({ top: b.top + more * (b.height - H), behavior: still || Math.abs(b.top - scrollY) > H * 6 ? 'auto' : 'smooth' }); }));
 addEventListener('resize', layout);
 
 const go = () => { layout(); document.body.classList.remove('loading'); };
