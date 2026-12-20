@@ -1,10 +1,11 @@
 // One star travels down the page. Every section tells it where to be, and what it shines through.
-import { Sky } from './light.js?v=8';
-import { Fx } from './fx.js?v=8';
-import { Wings } from './wings.js?v=8';
-import { THEMES, FILTERS, MODS } from './client.js?v=8';
-import { Menu } from './menu.js?v=8';
-import { toggleSound, sfx } from './sound.js?v=8';
+import { Sky } from './light.js?v=9';
+import { Fx } from './fx.js?v=9';
+import { Wings } from './wings.js?v=9';
+import { THEMES, FILTERS, MODS } from './client.js?v=9';
+import { Menu } from './menu.js?v=9';
+import { toggleSound, sfx } from './sound.js?v=9';
+import { openShop } from './shop.js?v=9';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], root = document.documentElement;
 const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, mix = (a, b, t) => a + (b - a) * t, smooth = (a, b, v) => { v = clamp((v - a) / (b - a)); return v * v * (3 - 2 * v); };
@@ -12,6 +13,7 @@ const out = t => 1 - (1 - clamp(t)) ** 4, ease = (v, to, rate, dt) => to + (v - 
 const split = (el, text) => { el.innerHTML = [...text].map((c, i) => `<span style="--i:${i}">${c === ' ' ? '&nbsp;' : c}</span>`).join(''); el.setAttribute('aria-label', text); el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); };
 const say = (el, text) => { el.textContent = text; el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); };
 
+openShop();
 let W = innerWidth, H = innerHeight, sky = null;
 const fx = new Fx($('#fx'), $('#air')), wings = new Wings($('#wings'));
 try { sky = new Sky($('#sky')); } catch (e) { console.warn(e); document.body.classList.add('flat'); }
@@ -144,7 +146,7 @@ function frame(ms) {
     const ink = sky.begin(); if (born > .1) shadows(ink, sx, sY); if (!wings.empty) { ink.globalAlpha = .26; ink.drawImage(wings.canvas, 0, 0, W, H); ink.globalAlpha = 1; } sky.draw(time);
   }
   fx.frame(dt, time, moved);
-  if (section === 'price') { const size = star[2] * H; $('#tag').style.transform = `translate(${sx}px,${sY}px) translate(-50%,-50%) scale(${size * .0042})`; $('#tag').style.opacity = smooth(.2, .5, at.price); }
+  if (section === 'price') { const size = star[2] * H; $('#tag').style.transform = `translate(${sx}px,${sY}px) translate(-50%,-50%) scale(${size * .0027})`; $('#tag').style.opacity = smooth(.2, .5, at.price); }
 }
 let shown = -1;
 
